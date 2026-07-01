@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoxPHP Images - 文档</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #333; }
+        h2 { color: #555; }
+        .card { background: #fff; border-radius: 8px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .method { background: #f9f9f9; padding: 15px; border-left: 4px solid #007bff; margin: 10px 0; }
+        .parameter { margin-left: 20px; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BoxPHP Images - 图像处理与上传包</h1>
+
+        <div class="card">
+            <h2>包概述</h2>
+            <p>BoxPHP Images 是一个专业的图像处理和上传组件，旨在为 BoxPHP 框架提供完整的图像管理功能。</p>
+        </div>
+
+        <div class="card">
+            <h2>核心功能</h2>
+
+            <h3>1. 图像上传</h3>
+            <div class="method">
+                <h4>upload() 方法</h4>
+                <p>上传并处理图像文件</p>
+                <div class="parameter">
+                    <strong>参数:</strong>
+                    <ul>
+                        <li><code>$filePath</code>: 临时文件路径</li>
+                        <li><code>$fileName</code>: 自定义文件名（可选）</li>
+                        <li><code>$options</code>: 处理选项</li>
+                    </ul>
+                    <strong>返回:</strong> 数组，包含图像信息
+                </div>
+            </div>
+
+            <h3>2. 图像删除</h3>
+            <div class="method">
+                <h4>delete() 方法</h4>
+                <p>删除已上传的图像</p>
+                <div class="parameter">
+                    <strong>参数:</strong>
+                    <ul>
+                        <li><code>$storedName</code>: 存储的文件名</li>
+                    </ul>
+                    <strong>返回:</strong> 布尔值，表示是否成功
+                </div>
+            </div>
+
+            <h3>3. 图像信息</h3>
+            <div class="method">
+                <h4>getInfo() 方法</h4>
+                <p>获取图像信息</p>
+                <div class="parameter">
+                    <strong>参数:</strong>
+                    <ul>
+                        <li><code>$storedName</code>: 存储的文件名</li>
+                    </ul>
+                    <strong>返回:</strong> 图像信息数组或 null
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>用法示例</h2>
+
+            <h3>基本使用</h3>
+            <pre><code><?php
+// 初始化图像服务
+$images = new \BoxPHP\Images\Images();
+
+// 上传图像
+$files = $_FILES['image'] ?? [];
+$result = $images->controller->upload($files, [
+    'width' => 800,
+    'height' => 600
+]);
+
+if ($result['success']) {
+    echo '上传成功！';
+    echo '文件ID: ' . $result['data']['stored_name'];
+} else {
+    echo '上传失败: ' . $result['message'];
+}
+
+// 获取图像信息
+$info = $images->controller->getInfo('filename.jpg');
+if ($info['success']) {
+    print_r($info['data']);
+}
+
+// 删除图像
+$deleteResult = $images->controller->delete('filename.jpg');
+?></code></pre>
+        </div>
+    </div>
+</body>
+</html>

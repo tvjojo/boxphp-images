@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://composer.oss/repository">
+    <name>boxphp/boxphp-images</name>
+    <description>BoxPHP Images - Image Processing and Upload Package for PHP Framework</description>
+    <type>library</type>
+    <license>Apache-2.0</license>
+    <authors>
+        <person>
+            <name>BoxPHP Contributors</name>
+            <role>Developer</role>
+        </person>
+    </authors>
+    <require>
+        <php>>=8.1</php>
+        <psr/container>^2.0</psr/container>
+    </require>
+    <autoload>
+        <psr-4>
+            <namespace>BoxPHP\Images\</namespace>
+            <path>src</path>
+        </psr-4>
+    </autoload>
+</project>
